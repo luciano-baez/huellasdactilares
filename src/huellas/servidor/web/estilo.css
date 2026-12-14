@@ -1,0 +1,107 @@
+/* Desarrollado por lucianobaez@outlook.com
+   Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm */
+
+:root {
+  --fondo: #f6f5f2; --papel: #fff; --tinta: #1f2328; --tenue: #6b7075; --linea: #dedbd4;
+  --acento: #8a2b2b; --bien: #2f6f3e; --mal: #9a3412; --duda: #8a6d1a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: var(--papel);
+  border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 2; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; color: var(--acento); }
+h2 { font-size: 16px; margin: 18px 0 8px; }
+.tenue { color: var(--tenue); font-size: 13px; font-weight: normal; }
+nav { display: flex; gap: 4px; }
+nav button { background: none; border: none; padding: 8px 14px; border-radius: 6px; font-size: 15px; cursor: pointer; color: var(--tinta); }
+nav button.activa { background: var(--acento); color: #fff; }
+nav button:hover:not(.activa) { background: #eee9e2; }
+#acceso input { padding: 6px 8px; border: 1px solid var(--linea); border-radius: 6px; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px 24px 40px; }
+.panel { display: none; }
+.panel.activo { display: block; }
+.ayuda { color: var(--tenue); margin: 4px 0 14px; }
+.formulario { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; background: var(--papel);
+  padding: 14px; border: 1px solid var(--linea); border-radius: 8px; }
+.formulario label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--tenue); }
+.formulario input, .formulario select { padding: 7px 8px; border: 1px solid var(--linea); border-radius: 6px; font-size: 14px; color: var(--tinta); background: #fff; }
+.formulario .soltar { border: 1.5px dashed var(--linea); border-radius: 8px; padding: 8px 10px; min-width: 300px; }
+.formulario .soltar.encima { border-color: var(--acento); background: #fbf3f1; }
+button[type=submit], .boton { background: var(--acento); color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 14px; cursor: pointer; }
+button[type=submit]:disabled { opacity: .6; cursor: wait; }
+.boton.secundario { background: #fff; color: var(--acento); border: 1px solid var(--acento); }
+.resultado { margin-top: 16px; }
+.tarjetas { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 16px; }
+.tarjeta { background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 14px; min-width: 120px; }
+.tarjeta b { display: block; font-size: 22px; }
+.tarjeta span { font-size: 12px; color: var(--tenue); }
+.etapas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.etapas button { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.etapas button.activa { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.lienzo { background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 10px; display: inline-block; }
+.lienzo img { display: block; max-width: 100%; image-rendering: pixelated; }
+.decision { display: inline-block; padding: 6px 14px; border-radius: 6px; color: #fff; font-weight: 600; }
+.decision.coincide, .decision.candidatos_probables { background: var(--bien); }
+.decision.no_coincide, .decision.sin_candidatos_probables { background: var(--mal); }
+.decision.sin_referencias { background: var(--duda); }
+table { border-collapse: collapse; width: 100%; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); font-size: 14px; }
+th { background: #efece6; font-weight: 600; font-size: 13px; }
+tr.probable td:first-child { border-left: 4px solid var(--bien); }
+.barra-puntaje { height: 8px; background: #eee9e2; border-radius: 4px; width: 140px; position: relative; }
+.barra-puntaje i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acento); border-radius: 4px; }
+.barra-puntaje u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tinta); }
+.comparaciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; margin-top: 12px; }
+.comparaciones figure { margin: 0; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 8px; }
+.comparaciones img { width: 100%; display: block; }
+figcaption { font-size: 13px; color: var(--tenue); margin-top: 6px; }
+.barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+.barra input { padding: 7px 8px; border: 1px solid var(--linea); border-radius: 6px; width: 260px; }
+.persona { background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; display: flex; gap: 14px; align-items: center; }
+.persona .id { min-width: 160px; }
+.miniaturas { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.miniaturas img { height: 70px; border: 1px solid var(--linea); border-radius: 4px; cursor: pointer; background: #fff; }
+.error { background: #fdecea; color: var(--mal); border: 1px solid #f3c4bb; padding: 10px 12px; border-radius: 6px; }
+.cargando { color: var(--tenue); }
+pre { background: #1f2328; color: #e6e6e6; padding: 10px; border-radius: 6px; overflow: auto; max-height: 300px; font-size: 12px; }
+dialog { border: none; border-radius: 10px; padding: 18px; max-width: 900px; width: 92vw; }
+dialog::backdrop { background: rgba(0,0,0,.4); }
+.cerrar { float: right; background: none; border: none; font-size: 26px; cursor: pointer; line-height: 1; }
+.dos { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.dos dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 0; }
+.dos dt { color: var(--tenue); }
+footer { text-align: center; padding: 20px; }
+
+/* pantallas angostas */
+nav { flex-wrap: wrap; }
+.persona { flex-wrap: wrap; }
+.barra { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  header { gap: 8px; padding: 8px 12px; }
+  main { padding: 12px; }
+  nav button { padding: 6px 9px; font-size: 14px; }
+  .formulario .soltar { min-width: 0; width: 100%; }
+  .persona .id { min-width: 0; width: 100%; }
+  .barra input { width: 100%; }
+  .comparaciones { grid-template-columns: 1fr; }
+  .dos { grid-template-columns: 1fr; }
+  table { font-size: 13px; }
+  th, td { padding: 6px; }
+  .barra-puntaje { width: 70px; }
+}
+
+/* editor de minucias */
+.editor { margin-top: 12px; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 10px; }
+.editor-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 14px; }
+.editor-barra button, .acciones button { background: #fff; border: 1px solid var(--linea); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 13px; }
+.editor-barra button:hover, .acciones button:hover { border-color: var(--acento); }
+.editor canvas { display: block; width: 100%; cursor: crosshair; touch-action: none; outline: none; border-radius: 4px; }
+.editor canvas:focus-visible { box-shadow: 0 0 0 2px var(--acento); }
+.editor-ayuda { margin: 6px 0 0; font-size: 12px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.pendiente { width: 100%; background: #eef6f0; border: 1px solid #b7dcc1; color: var(--bien); padding: 6px 10px; border-radius: 6px; font-size: 13px; display: flex; gap: 10px; align-items: center; }
+.pendiente button { background: none; border: none; color: var(--acento); cursor: pointer; text-decoration: underline; font-size: 13px; }
+.etiqueta { display: inline-block; background: #eef6f0; color: var(--bien); border: 1px solid #b7dcc1; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+.historial button { margin-left: 6px; background: none; border: none; color: var(--acento); cursor: pointer; text-decoration: underline; font-size: 13px; padding: 0; }
+[hidden] { display: none !important; }

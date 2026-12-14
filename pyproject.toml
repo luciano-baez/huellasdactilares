@@ -1,0 +1,34 @@
+# Desarrollado por lucianobaez@outlook.com
+# Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huellas"
+version = "0.1.0"
+description = "Sistema de reconocimiento de huellas dactilares: de la imagen a la búsqueda 1:N"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pillow>=10"]
+
+[project.optional-dependencies]
+cifrado = ["cryptography>=42"]
+dev = ["pytest>=8", "matplotlib>=3.8", "httpx>=0.27"]
+red = ["torch>=2.3", "onnx>=1.16", "onnxruntime>=1.18"]
+base = ["sqlalchemy>=2.0"]
+mariadb = ["sqlalchemy>=2.0", "pymysql>=1.1"]
+servidor = ["fastapi>=0.110", "uvicorn>=0.29", "sqlalchemy>=2.0", "python-multipart>=0.0.9", "pymysql>=1.1"]
+
+[project.scripts]
+huellas = "huellas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+huellas = ["defecto.toml", "modelos/*.onnx", "modelos/*.json", "servidor/web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas"]

@@ -1,0 +1,23 @@
+{
+ "canales": 16,
+ "iteraciones": 5000,
+ "lote": 24,
+ "lado": 160,
+ "carpetas": [
+  "d03",
+  "d06",
+  "d09"
+ ],
+ "impresiones": 1140,
+ "historia": [
+  {
+   "iteracion": 5000,
+   "entrenamiento": 0.4941,
+   "validacion": 0.5107,
+   "contacto": 0.0068,
+   "minucia": 0.3527,
+   "tipo": 0.0254,
+   "direccion": 0.1219
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+# Desarrollado por lucianobaez@outlook.com
+# Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm
+
+# MariaDB para la base de huellas (fase 4). Uso:
+#   HUELLAS_DB_CLAVE=... docker compose up -d
+#   huellas base crear --base "mariadb+pymysql://huellas:$HUELLAS_DB_CLAVE@127.0.0.1:3306/huellas"
+# La clave no se escribe en este archivo: se toma de la variable de entorno.
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: huellas
+      MARIADB_USER: huellas
+      MARIADB_PASSWORD: ${HUELLAS_DB_CLAVE:?definir HUELLAS_DB_CLAVE}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_CHARACTER_SET_SERVER: utf8mb4
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - huellas_mariadb:/var/lib/mysql
+volumes:
+  huellas_mariadb:

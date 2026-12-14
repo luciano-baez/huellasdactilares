@@ -1,0 +1,20 @@
+# Desarrollado por lucianobaez@outlook.com
+# Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm
+
+# entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# huellas: nunca entran al repositorio (datos personales, sección 14 del sitio)
+datos/
+salida/
+*.sqlite
+*.db
+
+# los vectores de referencia sí se versionan (son sintéticos)
+!pruebas/referencia/

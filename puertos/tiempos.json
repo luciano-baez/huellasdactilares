@@ -1,0 +1,92 @@
+{
+ "imagenes": "datos/fvc2002/DB1_B/*.tif",
+ "cantidad": 80,
+ "corridas": 5,
+ "tiempos": {
+  "Python": {
+   "implementacion": "python",
+   "imagenes": 80,
+   "extraccion_ms": 285.661,
+   "cilindros_ms": 4.247,
+   "comparaciones": 6320,
+   "comparacion_us": 522.414,
+   "suma_puntajes": 128.317532,
+   "minucias": 2835,
+   "etapas_ms": {
+    "segmentar": 12.015,
+    "normalizar": 3.178,
+    "orientacion": 10.147,
+    "frecuencia": 26.495,
+    "calidad": 1.865,
+    "realzar": 192.596,
+    "binarizar": 0.055,
+    "adelgazar": 19.038,
+    "minucias": 9.159,
+    "singulares": 11.114
+   }
+  },
+  "C++": {
+   "implementacion": "cpp",
+   "imagenes": 80,
+   "extraccion_ms": 28.92,
+   "cilindros_ms": 0.782,
+   "comparaciones": 6320,
+   "comparacion_us": 367.5,
+   "suma_puntajes": 128.317532,
+   "minucias": 2835,
+   "etapas_ms": {
+    "segmentar": 2.308,
+    "normalizar": 0.775,
+    "orientacion": 3.971,
+    "frecuencia": 2.324,
+    "calidad": 0.541,
+    "realzar": 9.484,
+    "binarizar": 0.116,
+    "adelgazar": 2.881,
+    "minucias": 2.27,
+    "singulares": 4.179
+   }
+  },
+  "Rust": {
+   "implementacion": "rust",
+   "imagenes": 80,
+   "extraccion_ms": 32.44,
+   "cilindros_ms": 0.843,
+   "comparaciones": 6320,
+   "comparacion_us": 348.85,
+   "suma_puntajes": 128.317532,
+   "minucias": 2835,
+   "etapas_ms": {
+    "segmentar": 4.272,
+    "normalizar": 1.566,
+    "orientacion": 5.636,
+    "frecuencia": 2.312,
+    "calidad": 0.933,
+    "realzar": 7.55,
+    "binarizar": 0.133,
+    "adelgazar": 2.82,
+    "minucias": 2.035,
+    "singulares": 5.157
+   }
+  }
+ },
+ "iguales": true,
+ "controles": {
+  "Python": [
+   2835,
+   128.31753
+  ],
+  "C++": [
+   2835,
+   128.31753
+  ],
+  "Rust": [
+   2835,
+   128.31753
+  ]
+ },
+ "maquina": "arm64",
+ "python": "3.14.6",
+ "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+ "rustc": "rustc 1.79.0 (129f3b996 2024-06-10)"
+}

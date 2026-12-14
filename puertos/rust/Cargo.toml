@@ -1,0 +1,19 @@
+# Desarrollado por lucianobaez@outlook.com
+# Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm
+
+[package]
+name = "huellas-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Puerto a Rust de la cadena clásica y del comparador MCC de huellas (fase 7). Sin dependencias."
+
+[[bin]]
+name = "huellas-rust"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = true

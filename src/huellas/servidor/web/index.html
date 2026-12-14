@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Desarrollado por lucianobaez@outlook.com
+     Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>huellas</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>huellas <span id="version" class="tenue"></span></h1>
+  <nav id="pestanas">
+    <button data-p="procesar" class="activa">Procesar</button>
+    <button data-p="enrolar">Enrolar</button>
+    <button data-p="verificar">Verificar</button>
+    <button data-p="buscar">Buscar</button>
+    <button data-p="base">Base</button>
+  </nav>
+  <div id="acceso" hidden>
+    <input id="clave" type="password" placeholder="Clave de acceso" autocomplete="off">
+  </div>
+</header>
+
+<main>
+  <!-- Procesar -->
+  <section id="p-procesar" class="panel activo">
+    <p class="ayuda">Procesa una imagen con toda la cadena y muestra cada etapa. No guarda nada.</p>
+    <form id="f-procesar" class="formulario">
+      <label class="soltar">Imagen de huella (PNG, TIFF, BMP, PGM o JPEG)<input type="file" name="archivo" accept="image/*,.tif,.tiff,.pgm" required></label>
+      <button type="submit">Procesar</button>
+    </form>
+    <div id="r-procesar" class="resultado"></div>
+  </section>
+
+  <!-- Enrolar -->
+  <section id="p-enrolar" class="panel">
+    <p class="ayuda">Procesa la imagen y la guarda en la base con su plantilla.</p>
+    <form id="f-enrolar" class="formulario">
+      <label>Persona (identificador)<input name="persona" required maxlength="64" autocomplete="off"></label>
+      <label>Nombre (opcional)<input name="nombre" maxlength="200" autocomplete="off"></label>
+      <label>Dedo<select name="dedo" class="dedos"></select></label>
+      <label>Sensor (opcional)<input name="sensor" maxlength="64"></label>
+      <label class="soltar">Imagen<input type="file" name="archivo" accept="image/*,.tif,.tiff,.pgm" required></label>
+      <button type="submit">Enrolar</button>
+    </form>
+    <div id="r-enrolar" class="resultado"></div>
+  </section>
+
+  <!-- Verificar -->
+  <section id="p-verificar" class="panel">
+    <p class="ayuda">1:1. ¿Esta huella es de esta persona? Compara contra sus impresiones guardadas.</p>
+    <form id="f-verificar" class="formulario">
+      <label>Persona<input name="persona" required maxlength="64" autocomplete="off"></label>
+      <label>Dedo<select name="dedo" class="dedos" data-cualquiera="1"></select></label>
+      <label class="soltar">Imagen<input type="file" name="archivo" accept="image/*,.tif,.tiff,.pgm" required></label>
+      <button type="submit">Verificar</button>
+    </form>
+    <div id="r-verificar" class="resultado"></div>
+  </section>
+
+  <!-- Buscar -->
+  <section id="p-buscar" class="panel">
+    <p class="ayuda">1:N. Busca en toda la base y devuelve una lista de candidatos para que la revise una persona.</p>
+    <form id="f-buscar" class="formulario">
+      <label>Candidatos<input name="n" type="number" min="1" max="100" value="10"></label>
+      <label class="soltar">Imagen<input type="file" name="archivo" accept="image/*,.tif,.tiff,.pgm" required></label>
+      <button type="submit">Buscar</button>
+    </form>
+    <div id="r-buscar" class="resultado"></div>
+  </section>
+
+  <!-- Base -->
+  <section id="p-base" class="panel">
+    <div id="estado" class="tarjetas"></div>
+    <div class="barra">
+      <input id="filtro" placeholder="Filtrar por identificador" autocomplete="off">
+      <span id="paginas"></span>
+    </div>
+    <div id="personas"></div>
+    <h2>Auditoría</h2>
+    <div class="acciones"><button type="button" id="verificar-auditoria">Verificar la cadena de sellos</button>
+      <span id="r-auditoria"></span></div>
+    <div id="auditoria"></div>
+  </section>
+</main>
+
+<dialog id="detalle">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <div id="detalle-contenido"></div>
+</dialog>
+
+<footer class="tenue">Reconocimiento de huellas dactilares · teoría en luchonet.com.ar/biometria/huellas.htm</footer>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

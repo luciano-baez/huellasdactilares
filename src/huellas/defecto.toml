@@ -1,0 +1,112 @@
+# Desarrollado por lucianobaez@outlook.com
+# Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm
+
+# Parámetros por defecto de la cadena de procesamiento.
+# Valores pensados para imágenes de 500 ppp, con crestas separadas por unos 8 a 12 píxeles.
+# Para cambiarlos: huellas ... --config mi_config.toml (solo hace falta escribir lo que cambia).
+
+[imagen]
+ppp = 500
+
+[segmentacion]
+radio = 8               # radio de la ventana para el desvío local (píxeles)
+factor = 0.35           # umbral = factor x percentil 95 del desvío local
+suavizado = 10          # radio del suavizado de la máscara
+bloque = 8              # tamaño de celda para buscar la región conexa más grande
+
+[normalizacion]
+radio = 10              # radio de la ventana de media y desvío locales
+
+[orientacion]
+sigma_gradiente = 1.0   # suavizado previo a los gradientes
+radio = 9               # ventana para sumar los productos de gradientes
+radio_suavizado = 12    # suavizado del campo como vectores de ángulo doble
+
+[frecuencia]
+bloque = 12             # separación entre las estimaciones (píxeles)
+largo = 32              # largo de la firma x (perpendicular a las crestas)
+ancho = 16              # ancho de la firma x (a lo largo de las crestas)
+periodo_min = 5
+periodo_max = 18
+sigma_interpolacion = 18.0
+
+[calidad]
+bloque = 12
+coherencia_buena = 0.6  # coherencia a partir de la cual un bloque se considera bueno
+
+[realce]
+bins = 16               # orientaciones del banco de filtros
+periodos = [5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5, 14.0]
+tam = 25                # lado del filtro (píxeles, impar)
+sigma_relativo = 0.45   # ancho de la envolvente gaussiana / período
+
+[minucias]
+metodo = "clasico"      # "clasico" (esqueleto y número de cruces) o "red" (extractor aprendido, sección [red])
+margen = 8              # distancia mínima al borde de la zona útil
+largo_rama = 12         # largo para detectar espolones, islotes y puentes
+largo_direccion = 10    # largo del recorrido para medir la dirección
+distancia_corte = 10    # dos terminaciones enfrentadas a menos de esto son un corte
+tolerancia_corte = 45   # grados de tolerancia para considerar dos terminaciones enfrentadas
+calidad_zona = 0.0      # > 0: el borde se mide desde la zona con al menos esta calidad (en FVC2002 empeora)
+
+[singulares]
+paso = 6
+distancia_grupo = 20
+
+[comparacion]
+fusionar_red = true     # con plantillas que traen minucias de la red, promediar los dos puntajes
+metodo = "mcc"          # "anclas" (alineación por pares), "mcc" (Minutia Cylinder-Code) o "fusion" (promedio)
+tol_pos = 12.0          # distancia máxima entre minucias emparejadas, después de alinear (píxeles)
+tol_ang_grados = 25.0   # diferencia máxima de dirección
+giro_max_grados = 60.0  # giro máximo entre dos impresiones
+hipotesis = 12          # hipótesis de alineación que se verifican en detalle
+minimo_comun = 15       # piso para la cantidad de minucias de la zona común (evita puntajes altos con pocas)
+margen_comun = 8.0      # tolerancia del borde de la zona común (píxeles)
+vecinos = 6             # vecinas de la estructura local (0: no se usa)
+hipotesis_locales = 12  # hipótesis extra: las anclas con estructuras locales más parecidas
+apoyo_minimo = 1        # un par cuenta solo si tiene al menos tantas vecinas coincidentes (consolidación)
+elastico = 0.0          # crecimiento de la tolerancia con la distancia al ancla (en FVC2002 empeora)
+
+[mcc]
+# Minutia Cylinder-Code (Cappelli, Ferrara y Maltoni, 2010); valores del artículo para 500 ppp.
+R = 70.0                # radio del cilindro (píxeles)
+NS = 16                 # celdas espaciales por lado
+ND = 6                  # celdas de dirección
+sigma_s = 9.333         # desvío de la contribución espacial
+min_me = 0.6            # fracción mínima de celdas comunes para comparar dos cilindros
+min_np = 4              # pares que se promedian en el puntaje: entre min_np y max_np según la cantidad de minucias
+max_np = 12
+
+[red]
+# Extractor aprendido (huellas.red). Necesita onnxruntime: pip install -e ".[red]".
+modelo = ""             # ruta del .onnx; vacío = src/huellas/modelos/minucias.onnx
+en_plantilla = false    # true: la plantilla guarda también las minucias de la red y la comparación fusiona
+umbral = 0.2            # probabilidad mínima de minucia en el pico del mapa de calor
+distancia = 6           # radio de supresión de no máximos (píxeles)
+margen = 8              # distancia mínima al borde de la zona válida
+usar_contacto = false   # recortar con la zona de contacto que predice la red (en FVC2002 empeora)
+
+[busqueda]
+penetracion = 0.2       # fracción de la galería que pasa a la comparación fina
+minimo_preseleccion = 20  # nunca menos candidatos que esto en la comparación fina
+mejores_preseleccion = 8  # coincidencias de cilindros que se promedian en el puntaje rápido
+umbral = 0.022          # puntaje desde el cual un candidato se marca como probable (FMR < 0,1 % en FVC2002 B)
+
+[busqueda.cilindros]
+# cilindros de baja resolución para la preselección (los de [mcc] se usan en la comparación fina)
+NS = 8
+sigma_s = 9.333
+
+[verificacion]
+umbral = 0.022          # puntaje para aceptar en 1:1. En FVC2002 B (2880 impostoras entre dedos distintos):
+                        # 0,0197 da FMR 1 % y 0,0215 da FMR 0,1 % con MCC; con la fusión, 0,0184 y 0,0196.
+                        # El puntaje MCC con relajación es chico en valor absoluto: lo que importa es el umbral.
+
+[base]
+url = "sqlite:///datos/huellas.sqlite"   # o mariadb+pymysql://usuario:clave@servidor/huellas
+almacen = "datos/almacen"                # carpeta de las imágenes
+calidad_minima = 20                       # no se enrola una impresión con calidad global menor
+config_extraccion = "configuraciones/fusion.toml"   # informativo: la que se recomienda para enrolar
+
+[seguridad]
+clave_archivo = ""   # archivo con la clave AES-256 (o la variable HUELLAS_CLAVE_ARCHIVO); vacío: sin cifrado

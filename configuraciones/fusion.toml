@@ -1,0 +1,7 @@
+# Desarrollado por lucianobaez@outlook.com
+# Luchonet 2003 www.luchonet.com.ar/biometria/huellas.htm
+
+# La mejor configuración medida en FVC2002 B: la plantilla guarda las minucias clásicas y las del extractor
+# aprendido, y la comparación MCC promedia los dos puntajes. Necesita: pip install -e ".[red]"
+[red]
+en_plantilla = true
